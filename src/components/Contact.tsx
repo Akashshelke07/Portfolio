@@ -49,15 +49,6 @@ export function Contact() {
       return
     }
 
-    if (isRateLimited()) {
-      toast({
-        title: "Please wait a moment",
-        description: "You've sent a few messages recently. Please try again shortly.",
-        variant: "destructive",
-      })
-      return
-    }
-
     const moderation = moderateMessage(formData.message, website)
     if (!moderation.allowed) {
       toast({
@@ -68,43 +59,61 @@ export function Contact() {
       return
     }
 
-    setIsSubmitting(true)
-
-    // IMPORTANT: Replace YOUR_ACCESS_KEY_HERE with your real key from web3forms.com
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-        name: formData.name,
-        email: formData.email,
-        message: formData.message,
-        subject: `New Project Requirement from ${formData.name}`,
-        from_name: "Portfolio Contact Form",
-      }),
-    })
-
-    const result = await response.json()
-
-    if (result.success) {
+    if (isRateLimited()) {
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I will get back to you soon.",
-        variant: "default",
-      })
-      setFormData({ name: "", email: "", message: "" })
-      setWebsite("")
-    } else {
-      toast({
-        title: "Submission failed",
-        description: result.message || "Something went wrong. Please try again or email me directly.",
+        title: "Please wait a moment",
+        description: "You've sent a few messages recently. Please try again shortly.",
         variant: "destructive",
       })
+      return
     }
-    setIsSubmitting(false)
+
+    setIsSubmitting(true)
+
+    try {
+      // IMPORTANT: Replace YOUR_ACCESS_KEY_HERE with your real key from web3forms.com
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `New Project Requirement from ${formData.name}`,
+          from_name: "Portfolio Contact Form",
+        }),
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        toast({
+          title: "Message sent successfully!",
+          description: "Thank you for reaching out. I will get back to you soon.",
+          variant: "default",
+        })
+        setFormData({ name: "", email: "", message: "" })
+        setWebsite("")
+      } else {
+        toast({
+          title: "Submission failed",
+          description: result.message || "Something went wrong. Please try again or email me directly.",
+          variant: "destructive",
+        })
+      }
+    } catch {
+      toast({
+        title: "Submission failed",
+        description: "A network error occurred. Please try again or email me directly.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (

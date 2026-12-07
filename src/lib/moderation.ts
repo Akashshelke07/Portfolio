@@ -63,8 +63,10 @@ const SPAM_PATTERNS: RegExp[] = [
 const URL_PATTERN = /(https?:\/\/|www\.)\S+/gi
 
 function hasExcessiveRepeats(text: string): boolean {
-  // Same character repeated 6+ times in a row (e.g. "aaaaaaaa" or "!!!!!!!!")
-  return /(.)\1{5,}/.test(text)
+  // Same non-whitespace character repeated 6+ times in a row (e.g. "aaaaaaaa"
+  // or "!!!!!!!!") — whitespace is excluded so pasted/indented text with runs
+  // of spaces isn't wrongly flagged as spam.
+  return /([^\s])\1{5,}/.test(text)
 }
 
 function isMostlyCaps(text: string): boolean {
