@@ -73,3 +73,33 @@
     font-family: 'Roboto', sans-serif;
   }
 }
+
+/* Mobile fit: tighten spacing/sizing beyond Tailwind's sm: (640px) breakpoint
+   so content never overflows or crowds the edges on small phones. */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  h2 {
+    word-break: break-word;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  h2 {
+    font-size: 1.75rem !important;
+  }
+}
