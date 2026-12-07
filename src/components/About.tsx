@@ -20,7 +20,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.3 }}
-          className="max-w-6xl ml-16 md:ml-28 space-y-8"
+          className="max-w-6xl mx-auto md:mx-0 space-y-8 md:ml-16 lg:ml-28"
         >
           {/* Manipal */}
           <div className="flex flex-col md:flex-row md:items-center justify-between p-5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 shadow-sm gap-5 md:gap-6">

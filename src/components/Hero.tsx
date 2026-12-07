@@ -4,6 +4,7 @@ import profilePhoto from "../profile-photo.jpeg"
 import Typewriter from "typewriter-effect"
 
 
+import { ArrowUpRight } from "lucide-react"
 import { CORE_CONCEPTS } from "../data/coreConcepts"
 
 export function Hero() {
@@ -68,6 +69,13 @@ export function Hero() {
                   }}
                 />
               </h2>
+              <a
+                href="mailto:akashshelke594@gmail.com"
+                className="group mt-2 inline-flex items-center gap-1 text-sm md:text-base font-medium text-neutral-700 hover:text-sky-700 transition-colors duration-200 whitespace-nowrap"
+              >
+                <span className="underline-offset-4 group-hover:underline">akashshelke594@gmail.com</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0 text-sky-700 stroke-[2.25] translate-y-[0.5px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />
+              </a>
             </div>
           </motion.div>
 

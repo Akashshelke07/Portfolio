@@ -46,7 +46,7 @@ export function Experience() {
           <div className="h-1 w-40 md:w-52 bg-red-800 rounded-full mt-0" />
         </div>
 
-        <div className="max-w-6xl space-y-8 ml-16 md:ml-28">
+        <div className="max-w-6xl mx-auto md:mx-0 space-y-8 md:ml-16 lg:ml-28">
           {experiences.map((exp, idx) => (
             <motion.div
               key={idx}
@@ -57,8 +57,8 @@ export function Experience() {
             >
               <Card className="w-full border-border/50 bg-card/50 backdrop-blur-sm shadow-sm">
                 <CardHeader className="pb-2">
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-start items-center justify-between gap-4">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4 min-w-0 text-center sm:text-left">
                       {/* Left: Logo */}
                       {exp.logo && (
                         <div className="shrink-0 mt-1 w-20 h-16 sm:w-24 sm:h-20 bg-white p-2 rounded-md shadow-sm border border-gray-100 flex items-center justify-center">
@@ -71,16 +71,16 @@ export function Experience() {
                       )}
 
                       {/* Company & Role */}
-                      <div className="flex flex-col min-w-0">
+                      <div className="flex flex-col items-center sm:items-start min-w-0">
                         <CardTitle className="text-base sm:text-lg xl:text-xl text-foreground font-bold">{exp.company}</CardTitle>
-                        <div className="mt-1 text-sm sm:text-base xl:text-lg text-slate-800 font-semibold flex flex-wrap items-center">
+                        <div className="mt-1 text-sm sm:text-base xl:text-lg text-slate-800 font-semibold flex flex-wrap items-center justify-center sm:justify-start">
                           <span className="">{exp.role}</span>
                         </div>
                         <div className="h-px w-full max-w-[220px] bg-black/25 mt-2" />
 
                         {/* Project Links */}
                         {exp.links && exp.links.length > 0 && (
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
+                          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 mt-2">
                             {exp.links.map((link, lIdx) => (
                               <span key={lIdx} className="flex items-center gap-x-3">
                                 {lIdx > 0 && <span className="text-black/25">|</span>}
@@ -111,7 +111,7 @@ export function Experience() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 mt-2 pl-[88px] sm:pl-[104px]">
+                  <ul className="space-y-2 mt-2 pl-4 sm:pl-[88px] md:pl-[104px]">
                     {exp.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="text-slate-700 text-sm flex items-start">
                         <span className="text-black mr-2 mt-1 -ml-1 text-lg leading-none">•</span>

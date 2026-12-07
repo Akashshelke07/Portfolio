@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Send } from "lucide-react"
+import { ArrowUpRight, Send } from "lucide-react"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { Textarea } from "./ui/textarea"
@@ -155,8 +155,9 @@ export function Contact() {
                 <div className="flex-1 min-w-0 w-full">
                   <h3 className="font-bold text-gray-500 text-xs sm:text-sm uppercase tracking-wider mb-1">{item.title}</h3>
                   {item.isLink ? (
-                    <a href={item.href} className="text-base sm:text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors break-words sm:break-normal block">
-                      {item.value}
+                    <a href={item.href} className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors break-words sm:break-normal group/link">
+                      <span>{item.value}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 text-sky-700 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />
                     </a>
                   ) : (
                     <p className="text-base sm:text-lg font-bold text-gray-900 break-words sm:break-normal block">{item.value}</p>
