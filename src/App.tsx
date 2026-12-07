@@ -1,10 +1,6 @@
-import { Navbar } from "./components/Navbar"
 import { Hero } from "./components/Hero"
 import { About } from "./components/About"
-import { Skills } from "./components/Skills"
-import { Projects } from "./components/Projects"
 import { Experience } from "./components/Experience"
-import { Freelance } from "./components/Freelance"
 import { Certificates } from "./components/Certificates"
 import { Contact } from "./components/Contact"
 import { Footer } from "./components/Footer"
@@ -15,15 +11,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-black/30 selection:text-black font-sans relative">
       <GlobalAnimations />
-      <Navbar />
       <main>
         <Hero />
-        <About />
+        <hr className="w-full border-t-2 border-dashed border-red-600 relative z-10" />
         <Experience />
-        <Freelance />
-        <Skills />
-        <Projects />
+        <hr className="w-full border-t-2 border-dashed border-red-600 relative z-10" />
+        <About />
+        <hr className="w-full border-t-2 border-dashed border-red-600 relative z-10" />
         <Certificates />
+        <hr className="w-full border-t-2 border-dashed border-red-600 relative z-10" />
         <Contact />
       </main>
       <Footer />

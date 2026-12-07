@@ -1,10 +1,10 @@
 import { motion } from "framer-motion"
 
-import heroAnimation from "../transparent_gitgif.gif"
+import profilePhoto from "../profile-photo.jpeg"
 import Typewriter from "typewriter-effect"
 
 
-import { FaReact, FaPython, FaLink, FaProjectDiagram, FaRobot, FaDatabase } from "react-icons/fa"
+import { CORE_CONCEPTS } from "../data/coreConcepts"
 
 export function Hero() {
   const containerVariants = {
@@ -28,121 +28,96 @@ export function Hero() {
   }
 
   return (
-    <section id="home" className="min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)]">
+    <section id="home" className="min-h-screen flex items-center pt-8 pb-16 relative overflow-hidden bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_50%)]">
       {/* Background Elements Extracted */}
 
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="flex flex-col items-center gap-6">
+          {/* Profile Photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="relative flex flex-col justify-center items-center"
+          >
+            <div className="relative">
+              {/* Decorative Glow */}
+              <div className="absolute -inset-4 bg-black rounded-full blur-3xl opacity-20" />
+
+              <img
+                src={profilePhoto}
+                alt="Akash Shelke"
+                className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-80 lg:h-80 rounded-full object-cover border-4 border-white/20 shadow-2xl"
+              />
+            </div>
+            <div className="mt-4 w-full max-w-64 sm:max-w-80 lg:max-w-80 flex flex-col items-center text-center">
+              <p className="text-3xl md:text-4xl font-bold tracking-tight text-black">
+                Akash Shelke Patil
+              </p>
+              <h2 className="mt-1 text-2xl md:text-3xl font-bold tracking-wide text-sky-700">
+                <Typewriter
+                  options={{
+                    strings: [
+                      'AI Engineer',
+                      'Educator',
+                      'Finance Enthusiast'
+                    ],
+                    autoStart: true,
+                    loop: true,
+                  }}
+                />
+              </h2>
+            </div>
+          </motion.div>
+
           {/* Text Content */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="space-y-6 text-center lg:text-left"
+            className="space-y-4 text-center max-w-6xl mx-auto"
           >
 
-            {/* Title */}
-            <motion.h1 
-              variants={itemVariants} 
-              className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.1]"
-            >
-              <span style={{ fontFamily: "'Pacifico', cursive", fontWeight: 'normal' }} className="text-5xl md:text-7xl lg:text-8xl inline-block mb-2 text-black/90">Hi, I'm</span>{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="text-black font-[SuperSlicedItalic] tracking-wider italic">
-                  Akash Shelke
-                </span>
-                <motion.span 
-                  className="absolute -bottom-2 left-0 w-full h-1.5 bg-black rounded-full"
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ delay: 1, duration: 1 }}
-                />
-              </span>
-            </motion.h1>
-
-            {/* Subheading */}
-            <motion.h2 
-              variants={itemVariants}
-              className="text-2xl md:text-3xl font-extrabold tracking-wide h-10 md:h-12 flex items-center justify-center lg:justify-start text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-sky-800 drop-shadow-sm"
-            >
-              <Typewriter
-                options={{
-                  strings: [
-                    'Generative AI Engineer',
-                    'AI/ML Engineer',
-                    'Full-Stack Developer',
-                    'Freelancer'
-                  ],
-                  autoStart: true,
-                  loop: true,
-                }}
-              />
-            </motion.h2>
-
+            {/* Summary */}
             <motion.p
               variants={itemVariants}
-              className="text-2xl sm:text-3xl md:text-4xl text-red-600 max-w-2xl lg:mx-0 mx-auto pt-2 text-center lg:text-left font-semibold tracking-wide leading-[1.3]"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              className="text-lg md:text-xl max-w-4xl mx-auto leading-snug font-semibold text-foreground"
             >
-              <span className="block">Software Developer and Freelancer with 1+ years of experience</span>
-              <span className="block">in Full-Stack & AI Development</span>
+              AI Engineer with a strong foundation in finance and mathematics, focused on system architecture, complex problem-solving, and engineering scalable solutions. I also teach, write, and share insights on deep tech, AI, and technical solution architecture.
             </motion.p>
 
             {/* Tagline Badges */}
-            <motion.p 
+            <motion.p
               variants={itemVariants}
-              className="text-lg md:text-xl max-w-2xl lg:mx-0 mx-auto leading-relaxed font-extrabold pt-3 text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-800 drop-shadow-sm italic"
+              className="text-lg md:text-xl mx-auto leading-relaxed font-extrabold pt-3 text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-800 drop-shadow-sm italic"
             >
-              "Designing and building production-grade AI solutions and web applications for real-world challenges."
+              "Driving innovation through AI engineering, system design, and architecture to solve complex real-world challenges."
             </motion.p>
-            
-            <motion.div 
+
+            <motion.div
               variants={itemVariants}
-              className="text-lg md:text-xl text-black max-w-2xl lg:mx-0 mx-auto leading-relaxed font-bold flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-3 pt-2"
+              className="text-lg md:text-xl text-black mx-auto leading-relaxed font-bold flex flex-wrap items-center justify-center gap-x-2 gap-y-3 pt-2"
             >
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaDatabase className="w-4 h-4 text-blue-500" /> RAG
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaLink className="w-4 h-4 text-blue-600" /> LangChain
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaPython className="w-4 h-4 text-[#3776AB]" /> Python
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaProjectDiagram className="w-4 h-4 text-purple-500" /> LangGraph
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaRobot className="w-4 h-4 text-indigo-500" /> LLMs
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-md border border-black/10 text-sm align-middle whitespace-nowrap">
-                <FaReact className="w-4 h-4 text-[#61DAFB]" /> React.js
-              </span>
+              {CORE_CONCEPTS.map((concept) => {
+                const Icon = concept.icon
+                return (
+                  <span
+                    key={concept.title}
+                    className={`group inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border ${concept.pillBorderClass} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-sm align-middle whitespace-nowrap`}
+                  >
+                    <span
+                      className={`flex items-center justify-center w-6 h-6 rounded-full ${concept.pillIconBgClass} group-hover:scale-110 transition-transform duration-300`}
+                    >
+                      <Icon className={`w-4 h-4 ${concept.iconColorClass}`} aria-hidden="true" />
+                    </span>
+                    {concept.title}
+                  </span>
+                )
+              })}
             </motion.div>
 
 
-          </motion.div>
-
-          {/* GIF Animation Content */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="relative flex justify-center items-center"
-          >
-            <div className="relative">
-              {/* Decorative Glow */}
-              <div className="absolute -inset-4 bg-black rounded-2xl blur-3xl opacity-20" />
-              
-              <div className="relative bg-background/40 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl overflow-hidden">
-                <img 
-                  src={heroAnimation} 
-                  alt="Futuristic Tech Animation" 
-                  className="w-full max-w-[450px] lg:max-w-none h-auto rounded-lg mix-blend-screen opacity-90"
-                />
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>

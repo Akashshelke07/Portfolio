@@ -48,6 +48,27 @@ export function Contact() {
 
     setIsSubmitting(true)
 
+    try {
+      const moderationResponse = await fetch("/api/moderate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: formData.message }),
+      })
+      const moderation = await moderationResponse.json()
+
+      if (moderation.allow === false) {
+        toast({
+          title: "Please revise your message",
+          description: "Keep it respectful and on-topic so I can understand and respond properly.",
+          variant: "destructive",
+        })
+        setIsSubmitting(false)
+        return
+      }
+    } catch {
+      // If the moderation check itself fails, don't block a genuine visitor.
+    }
+
     // IMPORTANT: Replace YOUR_ACCESS_KEY_HERE with your real key from web3forms.com
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -126,9 +147,9 @@ export function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 rounded-2xl border-2 border-gray-100 bg-white shadow-lg hover:shadow-xl group hover:border-black/20 hover:-translate-y-1 transition-all duration-300"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 rounded-2xl border-2 border-gray-100 bg-white shadow-lg group"
               >
-                <div className="shrink-0 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+                <div className="shrink-0">
                   <img src={item.imgUrl} alt={item.title} className="w-10 h-10 md:w-12 md:h-12 object-contain drop-shadow-md" />
                 </div>
                 <div className="flex-1 min-w-0 w-full">

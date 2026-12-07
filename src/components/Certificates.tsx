@@ -1,15 +1,14 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { FaMedal, FaRobot, FaBrain, FaJava, FaDocker, FaPython, FaJs, FaBook } from "react-icons/fa"
+import { FaMedal, FaRobot, FaBrain, FaJava, FaDocker, FaPython, FaJs } from "react-icons/fa"
 import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
 import yoloHackImg from "../YoloHack.jpg"
 import hack2Img from "../hack2.jpg"
 import gssocImg from "../Gssoc.jpg"
 
 import gdgcImg from "../GDGC.webp"
-import pubImg from "../Pub.jpg"
 
-function ImageSlider({ images, altText, onImageClick }: { images: string[], altText: string, onImageClick: (img: string) => void }) {
+function ImageSlider({ images, altText, onImageClick, heightClassName = "h-40" }: { images: string[], altText: string, onImageClick: (img: string) => void, heightClassName?: string }) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
   const nextImage = (e: React.MouseEvent) => {
@@ -23,7 +22,7 @@ function ImageSlider({ images, altText, onImageClick }: { images: string[], altT
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border/50 shadow-sm group h-40 bg-muted/20">
+    <div className={`relative overflow-hidden rounded-xl border border-border/50 shadow-sm group ${heightClassName} bg-white flex items-center justify-center`}>
       <AnimatePresence mode="wait">
         <motion.img 
           key={currentIndex}
@@ -126,27 +125,20 @@ export function Certificates() {
     }
   ]
 
-  const publications = [
-    {
-      title: "Cloud-Based DBaaS Platform Research",
-      description: "As part of our final-year project, we built a cloud-based DBaaS (Database as a Service) platform and published a research paper that is being added to ResearchGate. The platform simplifies database management by providing cloud-hosted databases with features like automatic scaling, backups, monitoring, and security, allowing developers to focus on building applications rather than managing infrastructure.",
-      icon: <FaBook className="w-6 h-6 text-purple-500" />,
-      images: [pubImg]
-    }
-  ]
 
   return (
     <section id="certificates" className="py-20 bg-muted/30 relative">
-      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Areas of Expertise</h2>
-          <div className="h-1 w-20 bg-black mx-auto rounded-full" />
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-left mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-red-800 leading-none pb-2">Areas of Expertise.</h2>
+          <div className="h-1 w-40 md:w-52 bg-red-800 rounded-full mt-2" />
         </div>
 
-        <div className="space-y-12">
+        <div className="max-w-6xl mx-auto space-y-12">
           {/* Expertise */}
           <div>
-            <h3 className="text-2xl font-bold mb-6 text-foreground">Expertise</h3>
+            <h3 className="text-2xl font-bold text-red-800">Expertise</h3>
+            <div className="h-1 w-16 bg-red-800 rounded-full mt-1 mb-6" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {achievements.map((item, idx) => (
                 <motion.div
@@ -155,7 +147,7 @@ export function Certificates() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="flex flex-col p-6 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-black/30 hover:bg-card/60 transition-colors shadow-sm"
+                  className="flex flex-col p-6 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm shadow-sm"
                 >
                   <div className="space-y-4 w-full">
                     {item.images && item.images.length > 0 && (
@@ -173,7 +165,8 @@ export function Certificates() {
 
           {/* Certificates */}
           <div>
-            <h3 className="text-2xl font-bold mb-6 text-foreground">Certificates</h3>
+            <h3 className="text-2xl font-bold text-red-800">Certificates</h3>
+            <div className="h-1 w-16 bg-red-800 rounded-full mt-1 mb-6" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {certificates.map((item, idx) => (
                 <motion.div
@@ -182,7 +175,7 @@ export function Certificates() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="flex flex-col p-6 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-black/30 hover:bg-card/60 transition-colors shadow-sm h-full"
+                  className="flex flex-col p-6 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm shadow-sm h-full"
                 >
                   <div className="space-y-2 w-full flex-grow">
                     <div className="flex items-center gap-2 mb-1">
@@ -201,36 +194,6 @@ export function Certificates() {
                       </button>
                     </div>
                   )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Publications */}
-          <div>
-            <h3 className="text-2xl font-bold mb-6 text-foreground">Publications</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {publications.map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "0px" }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="flex flex-col p-6 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-black/30 hover:bg-card/60 transition-colors shadow-sm lg:col-span-2"
-                >
-                  <div className="space-y-4 w-full">
-                    {item.images && item.images.length > 0 && (
-                      <ImageSlider images={item.images} altText={item.title} onImageClick={setSelectedImage} />
-                    )}
-                    <div>
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <span className="shrink-0">{item.icon}</span>
-                        <h3 className="font-semibold text-foreground text-lg leading-tight">{item.title}</h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
-                    </div>
-                  </div>
                 </motion.div>
               ))}
             </div>
