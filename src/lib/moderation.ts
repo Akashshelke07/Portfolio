@@ -28,20 +28,19 @@ function normalize(text: string): string {
 // Slurs, hate speech, and direct personal abuse/threats. Deliberately does
 // NOT include mild swearing, blunt criticism, or flirty language — those are
 // allowed per the site owner's instructions.
+//
+// A target phrase ("you", "youre" — normalize() strips the apostrophe —
+// "ur", "your", etc.) within a few words of an insult, so the insult has to
+// be aimed at the reader, not used self-deprecatingly or to describe a
+// project/feature (e.g. "this old approach feels worthless" stays allowed).
+const TARGET = "(you|youre|ur|u|your)"
+const INSULT = "(idiot|moron|loser|bastard|bitch|asshole|worthless|stupid|pathetic)"
+
 const ABUSE_PATTERNS: RegExp[] = [
   /\bf+u+c*k+ *(you|u|off)\b/,
   /\bk+i+l+l+ *(you|u|yourself|urself)\b/,
   /\bd+i+e+ *(you|u)\b/,
-  /\bs+t+u+p+i+d+ *(idiot|moron|loser)\b/,
-  /\bi+d+i+o+t+\b/,
-  /\bm+o+r+o+n+\b/,
-  /\bw+o+r+t+h+l+e+s+s+\b/,
-  /\bl+o+s+e+r+\b/,
-  /\bb+a+s+t+a+r+d+\b/,
-  /\bb+i+t+c+h+\b/,
-  /\ba+s+s+h+o+l+e+\b/,
-  /\bs+c+a+m+m+e+r+\b/,
-  /\bf+r+a+u+d+\b/,
+  new RegExp(`\\b${TARGET}\\b(?:\\s+\\w+){0,3}?\\s+${INSULT}\\b`),
   /\bh+a+t+e+ *you\b/,
   /\br+a+c+i+s+t+\b/,
   /\bn+a+z+i+\b/,
