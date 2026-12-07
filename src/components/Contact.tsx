@@ -8,10 +8,13 @@ import { Label } from "./ui/label"
 import { useToast } from "./ui/use-toast"
 import mapIcon from "../map.png"
 import mailIcon from "../mail.png"
+import { moderateMessage, isRateLimited } from "../lib/moderation"
+
 export function Contact() {
   const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState({ name: "", email: "", message: "" })
+  const [website, setWebsite] = useState("") // honeypot — real users never see/fill this
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -46,28 +49,26 @@ export function Contact() {
       return
     }
 
-    setIsSubmitting(true)
-
-    try {
-      const moderationResponse = await fetch("/api/moderate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: formData.message }),
+    if (isRateLimited()) {
+      toast({
+        title: "Please wait a moment",
+        description: "You've sent a few messages recently. Please try again shortly.",
+        variant: "destructive",
       })
-      const moderation = await moderationResponse.json()
-
-      if (moderation.allow === false) {
-        toast({
-          title: "Please revise your message",
-          description: "Keep it respectful and on-topic so I can understand and respond properly.",
-          variant: "destructive",
-        })
-        setIsSubmitting(false)
-        return
-      }
-    } catch {
-      // If the moderation check itself fails, don't block a genuine visitor.
+      return
     }
+
+    const moderation = moderateMessage(formData.message, website)
+    if (!moderation.allowed) {
+      toast({
+        title: "Please revise your message",
+        description: "Keep it respectful and on-topic so I can understand and respond properly.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsSubmitting(true)
 
     // IMPORTANT: Replace YOUR_ACCESS_KEY_HERE with your real key from web3forms.com
     const response = await fetch("https://api.web3forms.com/submit", {
@@ -95,6 +96,7 @@ export function Contact() {
         variant: "default",
       })
       setFormData({ name: "", email: "", message: "" })
+      setWebsite("")
     } else {
       toast({
         title: "Submission failed",
@@ -178,6 +180,17 @@ export function Contact() {
             <div className="absolute inset-0 bg-gradient-to-br from-black/5 to-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+              {/* Honeypot field — hidden from real users, bots tend to fill every input */}
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden"
+                aria-hidden="true"
+              />
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-gray-900 font-bold">Full Name</Label>
                 <Input
