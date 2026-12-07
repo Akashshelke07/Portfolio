@@ -8,7 +8,7 @@ import { Label } from "./ui/label"
 import { useToast } from "./ui/use-toast"
 import mapIcon from "../map.png"
 import mailIcon from "../mail.png"
-import { moderateMessage, isRateLimited } from "../lib/moderation"
+import { moderateMessage } from "../lib/moderation"
 
 export function Contact() {
   const { toast } = useToast()
@@ -54,15 +54,6 @@ export function Contact() {
       toast({
         title: "Please revise your message",
         description: "Keep it respectful and on-topic so I can understand and respond properly.",
-        variant: "destructive",
-      })
-      return
-    }
-
-    if (isRateLimited()) {
-      toast({
-        title: "Please wait a moment",
-        description: "You've sent a few messages recently. Please try again shortly.",
         variant: "destructive",
       })
       return
