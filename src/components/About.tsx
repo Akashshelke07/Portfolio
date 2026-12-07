@@ -58,7 +58,7 @@ export function About() {
           <div className="flex flex-col md:flex-row md:items-center justify-between p-5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 shadow-sm gap-5 md:gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
               <div className="bg-white p-1.5 rounded-full border border-black/10 shadow-sm shrink-0 flex items-center justify-center mx-auto sm:mx-0">
-                <img src={nutanLogo} alt="Nutan Logo" className="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain" />
+                <img src={nutanLogo} alt="Savitribai Phule Pune University Logo" className="w-20 h-20 md:w-24 md:h-24 rounded-full object-contain" />
               </div>
               <div className="space-y-1.5 text-center sm:text-left">
                 <h4 className="font-bold text-foreground text-lg">Savitribai Phule Pune University</h4>
