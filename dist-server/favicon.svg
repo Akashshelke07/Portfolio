@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Akash Shelke Patil">
+  <defs>
+    <linearGradient id="siteAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#dc2626" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#111827" stroke="#000000" stroke-width="2" />
+  <g fill="none" stroke="#faf8f4" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 40 L17 20 L23 40 M13.2 33.5 H20.8" />
+    <path d="M36.5 22.2 C34.5 19.8, 28 19.8, 28 24.5 C28 29.2, 36.5 29.5, 36.5 34.8 C36.5 39.5, 30 40.5, 27.5 38.2" />
+    <path d="M43 40 V20 H48.5 C52 20, 53.5 22.2, 53.5 25.2 C53.5 28.2, 52 30.5, 48.5 30.5 H43" />
+  </g>
+  <rect x="13" y="47" width="38" height="4" rx="2" fill="url(#siteAccent)" />
+</svg>

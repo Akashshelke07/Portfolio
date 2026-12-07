@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      (function () {
+        var REPO = "Portfolio";
+        var path = window.location.pathname;
+        var match = path.match(/^\/([^/]+)(\/.*)?$/);
+
+        if (match && match[1].toLowerCase() === REPO.toLowerCase() && match[1] !== REPO) {
+          var rest = match[2] || "/";
+          window.location.replace("/" + REPO + rest + window.location.search + window.location.hash);
+        } else {
+          // Not a case-mismatch we recognize — just send the visitor home.
+          window.location.replace("/" + REPO + "/");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>
