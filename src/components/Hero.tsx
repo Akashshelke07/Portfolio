@@ -53,9 +53,9 @@ export function Hero() {
               />
             </div>
             <div className="mt-4 w-full max-w-64 sm:max-w-80 lg:max-w-80 flex flex-col items-center text-center">
-              <p className="text-3xl md:text-4xl font-bold tracking-tight text-black">
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
                 Akash Shelke Patil
-              </p>
+              </h1>
               <h2 className="mt-1 text-2xl md:text-3xl font-bold tracking-wide text-sky-700">
                 <Typewriter
                   options={{
