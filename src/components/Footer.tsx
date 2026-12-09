@@ -10,7 +10,7 @@ export function Footer() {
     },
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/akash-kailas-shelke-5b1520259/",
+      url: "https://www.linkedin.com/in/akash-shelke-patil-5b1520259/",
       icon: Linkedin,
       colorClass: "text-[#0A66C2] hover:bg-[#0A66C2]/10",
     },
